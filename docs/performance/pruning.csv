@@ -1,0 +1,5 @@
+query,partisi_dibaca,partisi_dibuang_saat_eksekusi,partisi_total,waktu_eksekusi_ms
+Satu hari (date_key =),1,0,37,0.342
+Satu bulan (date_key BETWEEN),1,0,37,11.042
+Satu invoice (tanpa date_key),37,0,37,0.961
+Seluruh data,37,0,37,769.09

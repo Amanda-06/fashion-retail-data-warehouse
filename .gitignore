@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+logs/*
+!logs/.gitkeep
+data/*
+!data/sample/
+!data/reference/
+!data/.gitkeep
+*.parquet
+.ipynb_checkpoints/
+models/*
+!models/.gitkeep
+
+backups/

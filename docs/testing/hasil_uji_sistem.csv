@@ -1,0 +1,57 @@
+﻿id,kategori,uji,harapan,aktual,status,detik
+FP-01,Fungsional pipeline,Ketujuh skema lapisan data tersedia,"raw, staging, clean, dwh, mart, ops, ref ada",lengkap,LULUS,0.1
+FP-02,Fungsional pipeline,Semua tabel fakta dan dimensi model Galaxy tersedia,11 tabel dwh ada,11 dari 11 tabel ada,LULUS,0.2
+FP-03,Fungsional pipeline,Setiap sumber data tercatat di registri file dengan checksum dan jumlah baris,"7 sumber terdaftar, sha256 terisi, row_count > 0",7 sumber terdaftar,LULUS,0.0
+FP-04,Fungsional pipeline,Ingestion idempoten: file identik tidak dimuat dua kali,ingestion ulang atas file yang sama dilewati (0 baris baru),"dilewati=True, baris raw sebelum/sesudah 17.940/17.940",LULUS,0.1
+FP-05,Fungsional pipeline,Jumlah baris transaksi konsisten antara clean dan fakta penjualan,clean.transactions = dwh.fact_sales,clean 6.408.252 | fact_sales 6.408.252,LULUS,16.8
+FP-06,Fungsional pipeline,Baris yang hilang dari raw ke clean sepenuhnya terdokumentasi (duplikat dan karantina),raw - clean = duplikat persis dibuang + baris karantina,selisih 8.575 = karantina 7.777 + duplikat dibuang 798,LULUS,2.6
+FP-07,Fungsional pipeline,Integritas referensial fakta penjualan terhadap dimensi,"tidak ada baris fakta tanpa pelanggan, produk, atau tanggal di dimensinya","yatim: pelanggan 0, produk 0, tanggal 0",LULUS,27.1
+FP-08,Fungsional pipeline,SCD Tipe 2 pelanggan: tepat satu versi aktif per pelanggan,tidak ada pelanggan dengan 0 atau >1 baris is_current,>1 aktif: 0; tanpa aktif: 0,LULUS,2.6
+FP-09,Fungsional pipeline,Fakta penjualan terpartisi per bulan dan partisi default kosong,"minimal 24 partisi bulanan, default kosong","37 partisi, baris di partisi default: 0",LULUS,0.1
+FP-10,Fungsional pipeline,Semua tabel mart terisi,9 tabel mart punya baris > 0,9 dari 9 terisi,LULUS,0.7
+FP-11,Fungsional pipeline,Omzet di mart sama dengan omzet di tabel fakta,"selisih relatif < 0,0001%","fakta Rp 4,414,493,863,321 | mart Rp 4,414,493,863,321 | selisih 0.000000%",LULUS,7.2
+FP-12,Fungsional pipeline,Ringkasan segmen pelanggan sama dengan tabel RFM,jumlah pelanggan dan nilai belanja sama,RFM 1.283.707 pelanggan | ringkasan 1.283.707,LULUS,0.9
+FP-13,Fungsional pipeline,Setiap hari penjualan di fakta punya baris di mart.sales_daily,jumlah hari sama,hari di fakta 808 | baris sales_daily 808,LULUS,1.6
+FP-14,Fungsional pipeline,Ada batch pipeline yang berstatus SUCCESS dan log ETL tercatat,"minimal 1 batch SUCCESS, etl_log berisi baris SUCCESS","5 batch SUCCESS, 67 log SUCCESS",LULUS,0.1
+DQ-01,Kualitas data,Kunci pada fakta penjualan tidak ada yang kosong,"0 NULL pada invoice_id, date_key, customer_key, product_key",0 baris dengan kunci kosong,LULUS,2.0
+DQ-02,Kualitas data,"Tidak ada duplikat kunci bisnis (invoice, baris, produk, tanggal)",0 kelompok duplikat,tidak ada duplikat,LULUS,5.5
+DQ-03,Kualitas data,Tanda kuantitas konsisten dengan status retur,"retur bernilai negatif, penjualan positif",0 baris tidak konsisten,LULUS,1.8
+DQ-04,Kualitas data,Harga dan kurs bernilai positif,unit_price > 0 dan fx_rate_to_idr > 0 pada semua baris,0 baris melanggar,LULUS,1.8
+DQ-05,Kualitas data,Tanggal transaksi berada dalam dimensi tanggal dan tidak di masa depan,date_key antara awal dim_date dan hari ini,fakta 20230101 sampai 20250318; dim_date 20230101 sampai 20251231,LULUS,0.1
+DQ-06,Kualitas data,Diskon efektif berada di rentang 0 sampai 100%,0 <= discount_effective <= 1,0 baris di luar rentang,LULUS,2.0
+DQ-07,Kualitas data,Kurs harian bernilai positif dan lengkap untuk setiap mata uang,rate_to_idr > 0; jumlah tanggal sama untuk semua mata uang,kurs <= 0: 0; variasi jumlah hari antar mata uang: 1,LULUS,0.1
+DQ-08,Kualitas data,Atribut pelanggan valid,"gender F/M/D atau kosong, usia 0-120, tanggal lahir tidak di masa depan",0 pelanggan tidak valid,LULUS,2.0
+DQ-09,Kualitas data,Tidak ada batch SUCCESS yang membawa hasil quality gate HOLD,0 batch,0 batch bermasalah,LULUS,0.1
+DQ-10,Kualitas data,Jumlah baris di ops.quarantine sama dengan yang dilaporkan quality gate,"per batch, tabel, dan aturan: baris karantina = failed_rows (outcome QUARANTINE)","1 aturan diperiksa, 0 tidak cocok",LULUS,0.0
+ML-01,Model,Run pelatihan terbaru memuat tepat dua model,xgb_baseline dan xgb_full,"run R20261207_164345: xgb_baseline, xgb_full",LULUS,0.0
+ML-02,Model,Metrik evaluasi lengkap dan terhingga,"MAE, RMSE, WAPE, sMAPE, R2 terisi",0 model dengan metrik tidak valid,LULUS,0.0
+ML-03,Model,Pembagian waktu tanpa kebocoran: seluruh data uji setelah data latih,maks tanggal latih < min tanggal uji,"xgb_full: latih sampai 2024-10-07, uji mulai 2024-10-08; xgb_baseline: latih sampai 2024-10-07, uji mulai 2024-10-08",LULUS,0.0
+ML-04,Model,Kedua model memakai baris latih dan uji yang identik,tanggal latih dan uji sama,test: 162 hari; train: 618 hari,LULUS,0.0
+ML-05,Model,Model lebih akurat daripada tebakan naif 'omzet hari ini = kemarin',WAPE xgb_full < WAPE naif pada data uji,WAPE model 13.76% | WAPE naif 30.12%,LULUS,0.1
+ML-06,Model,Prediksi tidak berisi nilai kosong atau negatif,"predicted_idr >= 0, tanpa NULL",0 prediksi tidak valid,LULUS,0.0
+ML-07,Model,Artefak model dan konfigurasi pelatihan tersimpan untuk run terbaru,file model .json dan run_info.json ada,"feature_importance_xgb_baseline.csv, feature_importance_xgb_full.csv, run_info.json, xgb_baseline.json, xgb_baseline_seed11.json, xgb_baseline_seed22.json",LULUS,0.0
+ML-08,Model,Daftar pentingnya fitur tersedia untuk kedua model,mart.feature_importance berisi 2 model,2 model punya daftar fitur,LULUS,0.1
+DB-01,Dashboard,Halaman 'Ringkasan' tampil tanpa galat dengan data dari mart,"tanpa exception, ada konten","2.0 detik, 10 elemen",LULUS,3.2
+DB-02,Dashboard,Halaman 'Promo' tampil tanpa galat dengan data dari mart,"tanpa exception, ada konten","0.4 detik, 8 elemen",LULUS,0.4
+DB-03,Dashboard,Halaman 'Pelanggan' tampil tanpa galat dengan data dari mart,"tanpa exception, ada konten","0.5 detik, 11 elemen",LULUS,0.5
+DB-04,Dashboard,Halaman 'Pemasok' tampil tanpa galat dengan data dari mart,"tanpa exception, ada konten","0.4 detik, 9 elemen",LULUS,0.4
+DB-05,Dashboard,Halaman 'Kurs' tampil tanpa galat dengan data dari mart,"tanpa exception, ada konten","0.4 detik, 8 elemen",LULUS,0.4
+DB-06,Dashboard,Halaman 'Prediksi Omzet' tampil tanpa galat dengan data dari mart,"tanpa exception, ada konten","0.6 detik, 23 elemen",LULUS,0.6
+DB-06,Dashboard,Akun BI hanya dapat membaca (tidak bisa mengubah data),"SELECT berhasil, INSERT/DELETE ditolak",akun bi_user: SELECT mart berhasil; DELETE dan baca skema raw ditolak,LULUS,0.0
+DB-07,Dashboard,Tabel yang dibaca dashboard dapat diakses akun BI,SELECT berhasil pada tabel mart dan ops yang dipakai,9 dari 9 tabel dapat dibaca,LULUS,0.0
+RL-01,Reliabilitas,Retry: tugas yang gagal dua kali lalu berhasil diulang dengan jeda 2 dan 4 detik,"3 percobaan, total jeda sekitar 6 detik","3 percobaan, jeda [2.0, 4.0] detik",LULUS,6.0
+RL-02,Reliabilitas,Retry berhenti setelah 3 percobaan dan meneruskan galat,galat dilempar setelah tepat 3 percobaan,3 percobaan lalu gagal,LULUS,6.1
+RL-03,Reliabilitas,Kesalahan data tidak diulang percuma,ValueError dihentikan pada percobaan pertama,1 percobaan,LULUS,0.0
+RL-04,Reliabilitas,Quality gate menahan batch bila baris gagal > 5%,QualityHold dilempar; hasil HOLD tercatat,10% gagal -> HOLD,LULUS,0.1
+RL-05,Reliabilitas,Quality gate mengarantina bila baris gagal <= 5% dan proses berlanjut,baris gagal pindah ke ops.quarantine dan keluar dari tabel,"gagal 3, tersisa 97, di karantina 3",LULUS,0.1
+RL-06,Reliabilitas,Aturan 'tahan bila ada satu pun gagal' (mis. kurs) bekerja,1 dari 100 baris gagal tetap HOLD,1% gagal -> HOLD,LULUS,0.0
+RL-07,Reliabilitas,"Penjadwalan Airflow sesuai kebutuhan: 00:00 WIB dan retry 3 kali dengan jeda 2 s, maks 8 s","cron 0 0 * * *, Asia/Jakarta, retries=3, retry_delay 2 detik",semua sesuai,LULUS,0.0
+RL-08,Reliabilitas,Backup terverifikasi tersedia dan masih baru,backup terbaru terbaca utuh dan berumur <= 7 hari,"fashion_dwh_20261205_145631.dump: 304 MB, 730 objek, umur 2 hari",LULUS,0.2
+RL-09,Reliabilitas,Uji pemulihan (DR): backup dipulihkan ke database sementara dan jumlah baris sama,jumlah baris tabel inti sama dengan database asli; waktu pemulihan (RTO) tercatat,pulih dalam 140 detik; fact_sales 6.408.252 baris,LULUS,139.8
+RP-01,Reproducibility,Berkas lingkungan proyek lengkap,"requirements.txt, .env.example, docker-compose.yml, README.md, sql/ ada",lengkap,LULUS,0.0
+RP-02,Reproducibility,Skrip SQL pembentuk skema berurutan dan lengkap,sql/00 sampai 08 ada,"9 skrip: 00, 01, 02, 03, 04, 05, 06, 07, 08",LULUS,0.0
+RP-03,Reproducibility,Versi pustaka Python dibatasi,setiap pustaka utama punya batas versi,12 pustaka,LULUS,0.0
+RP-04,Reproducibility,Rahasia dan data besar tidak masuk repositori,".env, data/, backups/, models/ ada di .gitignore",aman,LULUS,0.0
+RP-05,Reproducibility,Pelatihan model memakai seed tetap dan pembagian waktu deterministik,daftar seed dan batas latih/uji tetap,"seed [11, 22, 33, 44, 55], batas latih/uji 2024-10-08",LULUS,1.9
+RP-06,Reproducibility,Hasil query ringkasan identik bila dijalankan ulang (deterministik),dua kali eksekusi menghasilkan checksum sama,checksum f1a22ddd0e22... = f1a22ddd0e22...,LULUS,9.5
+RP-07,Reproducibility,Skema database dapat dibangun ulang dari nol memakai skrip SQL di repositori,skrip sql/00 sampai 07 berjalan pada database kosong tanpa galat dan menghasilkan semua tabel,83 tabel terbentuk dalam 3.0 detik,LULUS,3.4

@@ -1,0 +1,9 @@
+beban,klien,cpu_host_avg_pct,cpu_host_max_pct,mem_host_max_pct,rss_python_max_mb,cpu_postgres_max_pct,mem_postgres_max_mb
+Dashboard (query mart),1,21.924999999999997,31.2,89.6,28.053504,98.72,2936.832
+Dashboard (query mart),2,26.555555555555557,35.3,89.7,29.310976,205.34,2938.88
+Dashboard (query mart),4,42.8125,46.3,89.8,29.904896,391.17,2944.0
+Dashboard (query mart),8,77.15,80.6,89.8,30.879744,778.56,2951.168
+"Analitik DWH (hari, bulan, pelanggan)",1,19.0375,24.5,90.2,31.133696,94.08,2938.88
+"Analitik DWH (hari, bulan, pelanggan)",2,29.755555555555556,34.6,91.0,31.612928,191.89,2944.0
+"Analitik DWH (hari, bulan, pelanggan)",4,49.68888888888889,55.4,90.8,31.772672,372.22,2953.216
+"Analitik DWH (hari, bulan, pelanggan)",8,83.75555555555556,89.4,93.3,32.985088,750.71,2970.624

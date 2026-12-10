@@ -1,0 +1,189 @@
+source_country,source_city,city_en
+Deutschland,Brühl,Bruehl
+Deutschland,Böblingen,Boeblingen
+Deutschland,Böhlen,Boehlen
+Deutschland,Düsseldorf,Duesseldorf
+Deutschland,Eimsbüttel,Eimsbuettel
+Deutschland,Grünwald,Gruenwald
+Deutschland,Göppingen,Goeppingen
+Deutschland,Hürth,Huerth
+Deutschland,Köln,Cologne
+Deutschland,Lübeck,Luebeck
+Deutschland,Lünen,Luenen
+Deutschland,Mörfelden-Walldorf,Moerfelden-Walldorf
+Deutschland,München,Munich
+Deutschland,Neukölln,Neukoelln
+Deutschland,Neustadt am Rübenberge,Neustadt am Ruebenberge
+Deutschland,Unterschleißheim,Unterschleissheim
+España,Agüimes,Aguimes
+España,Alagón,Alagon
+España,Alaquàs,Alaquas
+España,Alcalá de Guadaíra,Alcala de Guadaira
+España,Alcalá de Henares,Alcala de Henares
+España,Alcúdia,Alcudia
+España,Alhaurín de la Torre,Alhaurin de la Torre
+España,Avilés,Aviles
+España,Benalmádena,Benalmadena
+España,Calvià,Calvia
+España,Carreño,Carreno
+España,Coria del Río,Coria del Rio
+España,Cornellà de Llobregat,Cornella de Llobregat
+España,Córdoba,Cordoba
+España,Gijón,Gijon
+España,Gondomar (España),Gondomar
+España,Gozón,Gozon
+España,Gáldar,Galdar
+España,La Almunia de Doña Godina,La Almunia de Dona Godina
+España,Leganés,Leganes
+España,Marratxí,Marratxi
+España,Marín,Marin
+España,Mataró,Mataro
+España,Moaña,Moana
+España,Mogán,Mogan
+España,Málaga,Malaga
+España,Móstoles,Mostoles
+España,Nigrán,Nigran
+España,O Porriño,O Porrino
+España,Palma del Río,Palma del Rio
+España,Peñafiel,Penafiel
+España,Pozuelo de Alarcón,Pozuelo de Alarcon
+España,Priego de Córdoba,Priego de Cordoba
+España,Rincón de la Victoria,Rincon de la Victoria
+España,Rubí,Rubi
+España,San Bartolomé de Tirajana,San Bartolome de Tirajana
+España,Santa Lucía de Tirajana,Santa Lucia de Tirajana
+España,Santanyí,Santanyi
+España,Sedaví,Sedavi
+España,Sóller,Soller
+España,Torrejón de Ardoz,Torrejon de Ardoz
+España,Vélez-Málaga,Velez-Malaga
+España,Águilas,Aguilas
+España,Écija,Ecija
+France,Armentières,Armentieres
+France,Asnières-sur-Seine,Asnieres-sur-Seine
+France,Bègles,Begles
+France,Couëron,Coueron
+France,Créteil,Creteil
+France,Décines-Charpieu,Decines-Charpieu
+France,Hœnheim,Hoenheim
+France,Le Crès,Le Cres
+France,Marcq-en-Barœul,Marcq-en-Baroeul
+France,Mérignac,Merignac
+France,Pérols,Perols
+France,Rezé,Reze
+France,Saint-Jean-de-Védas,Saint-Jean-de-Vedas
+France,Saint-Sébastien-sur-Loire,Saint-Sebastien-sur-Loire
+France,Villefranche-sur-Saône,Villefranche-sur-Saone
+France,Villeneuve-lès-Maguelone,Villeneuve-les-Maguelone
+France,Vénissieux,Venissieux
+France,Écully,Ecully
+Portugal,Famalicão,Famalicao
+Portugal,Guimarães,Guimaraes
+Portugal,Lousã,Lousa
+Portugal,Oliveira de Azeméis,Oliveira de Azemeis
+Portugal,Póvoa de Lanhoso,Povoa de Lanhoso
+Portugal,Póvoa de Varzim,Povoa de Varzim
+Portugal,Setúbal,Setubal
+Portugal,São João da Madeira,Sao Joao da Madeira
+Portugal,Tábua,Tabua
+United Kingdom,Aberdâr,Aberdare
+中国,万州,Wanzhou
+中国,上海,Shanghai
+中国,东莞,Dongguan
+中国,中山,Zhongshan
+中国,丰台,Fengtai
+中国,乐山,Leshan
+中国,佛山,Foshan
+中国,保定,Baoding
+中国,北京,Beijing
+中国,南山,Nanshan
+中国,南开,Nankai
+中国,南通,Nantong
+中国,双流,Shuangliu
+中国,合川,Hechuan
+中国,吴中,Wuzhong
+中国,和平,Heping
+中国,咸宁,Xianning
+中国,咸阳,Xianyang
+中国,唐山,Tangshan
+中国,嘉兴,Jiaxing
+中国,嘉定,Jiading
+中国,大足,Dazu
+中国,天河,Tianhe
+中国,天津,Tianjin
+中国,太仓,Taicang
+中国,姑苏,Gusu
+中国,宝安,Baoan
+中国,宝山,Baoshan
+中国,宝鸡,Baoji
+中国,常熟,Changshu
+中国,广州,Guangzhou
+中国,廊坊,Langfang
+中国,张家口,Zhangjiakou
+中国,张家港,Zhangjiagang
+中国,德阳,Deyang
+中国,惠州,Huizhou
+中国,成都,Chengdu
+中国,承德,Chengde
+中国,新城,Xincheng
+中国,新洲,Xinzhou
+中国,无锡,Wuxi
+中国,昆山,Kunshan
+中国,朝阳,Chaoyang
+中国,杭州,Hangzhou
+中国,武侯,Wuhou
+中国,武昌,Wuchang
+中国,武汉,Wuhan
+中国,汉中,Hanzhong
+中国,汉阳,Hanyang
+中国,江北,Jiangbei
+中国,江岸,Jiangan
+中国,江汉,Jianghan
+中国,沙坪坝,Shapingba
+中国,沧州,Cangzhou
+中国,河东,Hedong
+中国,河西,Hexi
+中国,浦东,Pudong
+中国,海淀,Haidian
+中国,涪陵,Fuling
+中国,深圳,Shenzhen
+中国,清远,Qingyuan
+中国,渝中,Yuzhong
+中国,渝北,Yubei
+中国,渭南,Weinan
+中国,滨海,Binhai
+中国,澳门,Macau
+中国,珠海,Zhuhai
+中国,璧山,Bishan
+中国,白云,Baiyun
+中国,相城,Xiangcheng
+中国,眉山,Meishan
+中国,石家庄,Shijiazhuang
+中国,硚口,Qiaokou
+中国,碑林,Beilin
+中国,福田,Futian
+中国,秦皇岛,Qinhuangdao
+中国,绵阳,Mianyang
+中国,苏州,Suzhou
+中国,苏州（江苏省）,Suzhou
+中国,莲湖,Lianhu
+中国,虎丘,Huqiu
+中国,虹口,Hongkou
+中国,西安,Xian
+中国,资阳,Ziyang
+中国,越秀,Yuexiu
+中国,通州,Tongzhou
+中国,鄂州,Ezhou
+中国,重庆,Chongqing
+中国,铜川,Tongchuan
+中国,锦江,Jinjiang
+中国,长安,Changan
+中国,闵行,Minhang
+中国,雁塔,Yanta
+中国,青羊,Qingyang
+中国,香港,Hong Kong
+中国,黄冈,Huanggang
+中国,黄陂,Huangpi
+中国,黔江,Qianjiang
+中国,龙岗,Longgang
+中国,龙泉驿,Longquanyi

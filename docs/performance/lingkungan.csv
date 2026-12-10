@@ -1,0 +1,11 @@
+Parameter,Nilai
+Sistem operasi,Windows 11
+Python,3.12.0
+CPU (inti logis / fisik),12 / 6
+RAM host,16.4 GB
+PostgreSQL,PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu
+shared_buffers,1GB
+work_mem,64MB
+effective_cache_size,4GB
+max_parallel_workers_per_gather,0
+Waktu uji,2026-11-27 21:09:05
