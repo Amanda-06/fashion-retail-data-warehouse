@@ -25,7 +25,7 @@ raw ──► staging ──► clean ──► dwh (fakta + dimensi) ──► 
  teks     bertipe    lolos      Galaxy Schema, partisi    ringkasan  (akun hanya-baca)
  asli     terpilih   quality    bulanan, SCD Tipe 2       harian     
                      gate                                  │
-                       │                                   └──► ML: XGBoost (prediksi 1 hari ke depan)
+                       │                                   └──► ML: XGBoost simple feature vs XGBoost full feature (prediksi 1 hari ke depan)
                        └─► ops.quarantine (baris ditolak)
 ops: batch_control, etl_log, quality_result, file_registry   |   ref: peta negara, kota, produk pemasok
 Orkestrasi: Airflow (00:00 WIB, retry 3x) • Pemeliharaan: backup pg_dump, retensi, uji pemulihan
