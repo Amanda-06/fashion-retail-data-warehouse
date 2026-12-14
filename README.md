@@ -2,7 +2,17 @@
 
 Pipeline Big Data end-to-end untuk toko fashion Arva Atelier: data transaksi, pelanggan, produk, promosi, biaya pemasok, dan kurs mata uang dikumpulkan, dibersihkan, dimodelkan menjadi data warehouse (skema dimensional), diringkas menjadi mart, dipakai untuk prediksi omzet harian, dan ditampilkan di dashboard BI.
 
-Pemilik proyek: Amanda Arva Safaraya (NIM 2410817220022), Teknik Informatika, Big Data, Universitas Lambung Mangkurat.
+Sumber Data Internal : 
+- Data Products : [Global Fashion Retail Sales]([url](https://www.kaggle.com/datasets/ricgomes/global-fashion-retail-stores-dataset?select=products.csv))
+- Data Customers : [https://www.kaggle.com/datasets/ricgomes/global-fashion-retail-stores-dataset?select=customers.csv](url)
+- Data Discounts : [https://www.kaggle.com/datasets/ricgomes/global-fashion-retail-stores-dataset?select=discounts.csv ](url)
+- Data Transactions : [https://www.kaggle.com/datasets/ricgomes/global-fashion-retail-stores-dataset?select=transactions.csv](url)
+
+Sumber Data Eksternal : 
+- Data Products : [https://www.kaggle.com/datasets/harshbhatt02/fast-fashion-supply-chain?resource=download&select=Production+Costs.csv](url)
+- Data Products : [https://www.kaggle.com/datasets/harshbhatt02/fast-fashion-supply-chain?resource=download&select=Products.csv](url)
+  
+Pemilik proyek: Amanda Arva Safaraya (NIM 2410817220022)
 
 ## Arsitektur
 
